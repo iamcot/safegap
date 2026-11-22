@@ -84,7 +84,6 @@ Kiểm tra trong app: Cài đặt > Hỗ trợ tài xế > dòng "Model biển: 
 ## Thử trong app khi không lái xe
 
 - Chiếu clip đường phố lên màn hình, cho camera iPhone quay vào.
-- Cài đặt > "Giả lập biển báo": bấm biển để thử luật (cấm dừng đỗ, cấm rẽ, tốc độ...) mà không cần model.
 - Cài đặt > tốc độ giả lập: thử cảnh báo khi đang đứng yên.
 
 ## Công cụ Python khác
