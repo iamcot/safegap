@@ -19,4 +19,11 @@ final class LightGroupTests: XCTestCase {
         let far = Detection(200, 400, 210, 420, "traffic light")
         XCTAssertEqual(LightGroup.color(of: straight, colors: [(far, .green), (straight, .red)]), .red)
     }
+
+    func testPartialLightAtTopEdgeDroppedWhenFullLightExists() {
+        let green = Detection(10, 380, 70, 470, "traffic light")     // trọn trong ảnh
+        let cutRed = Detection(1200, 0, 1240, 30, "traffic light")   // bị cắt ở mép trên
+        XCTAssertEqual(LightGroup.dropPartial([green, cutRed], frameWidth: 1920, frameHeight: 1080), [green])
+        XCTAssertEqual(LightGroup.dropPartial([cutRed], frameWidth: 1920, frameHeight: 1080), [cutRed])
+    }
 }

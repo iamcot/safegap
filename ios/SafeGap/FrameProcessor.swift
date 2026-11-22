@@ -487,6 +487,8 @@ final class FrameProcessor {
         }
         // đèn thấp hẳn dưới đèn khác cùng cột: đèn riêng xe máy (chủ app 21/11)
         lightDets = LightGroup.dropLow(lightDets)
+        // đèn bị mép ảnh cắt (thường của ngã tư xéo / cột khác): bỏ nếu còn đèn nằm trọn trong ảnh
+        lightDets = LightGroup.dropPartial(lightDets, frameWidth: w, frameHeight: h)
         lastVehicleBoxes = dets.map { NormBox($0.x1 / w, $0.y1 / h, $0.x2 / w, $0.y2 / h) }
         if let last = lastFrameTime, t1 > last {
             let inst = 1.0 / (t1 - last)

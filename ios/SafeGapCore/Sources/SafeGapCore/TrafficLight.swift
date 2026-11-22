@@ -258,6 +258,14 @@ public enum LightGroup {
         }
     }
 
+    /// Đèn bị mép ảnh cắt (chạm mép trên / trái / phải): thường là đèn cột khác, ngã tư xéo, nhìn không đủ để biết
+    /// hướng (chủ app 22/11: đèn xanh mũi tên thẳng trước mặt + đèn đỏ ngã tư xéo bị cắt ở mép trên). Chỉ bỏ khi
+    /// còn đèn khác nằm trọn trong ảnh.
+    public static func dropPartial(_ lights: [Detection], frameWidth w: Double, frameHeight h: Double) -> [Detection] {
+        let full = lights.filter { $0.y1 > 0.01 * h && $0.x1 > 0.005 * w && $0.x2 < 0.995 * w }
+        return full.isEmpty ? lights : full
+    }
+
     /// Màu dùng cho đèn đang theo, xét các đèn ngang hàng (cùng giá đèn) với nó.
     public static func color(of picked: Detection, colors: [(light: Detection, color: LightColor)]) -> LightColor {
         let h = picked.y2 - picked.y1, w = picked.x2 - picked.x1
